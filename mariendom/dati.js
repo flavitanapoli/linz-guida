@@ -5,7 +5,7 @@ window.DOM = {
   titolo: 'Mariendom',
   sottotitolo: 'Il Duomo dell\'Immacolata Concezione',
   durata: 'circa 35 minuti: 10 fuori, 25 dentro',
-  arrivo: 'Dall\'Alter Dom circa 800 metri in piano, 10–12 minuti a piedi. La torre si vede da lontano: è il punto di riferimento.',
+  arrivo: 'Dal Landhaus circa 450 metri in piano, 6–7 minuti a piedi. La torre si vede da lontano: è il punto di riferimento.',
 
   fuori: [
     { id:'f1', titolo:'Guardate', min:3, foto:'esterno',

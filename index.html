@@ -67,10 +67,10 @@ footer{color:var(--soft);font-size:.85rem;padding-block:24px 40px}
 /* le tappe: url vuoto = pagina non ancora pronta */
 const T=[
  {n:1,nome:'Hauptplatz',sub:'La piazza, la colonna e l\'elefante',min:10,url:''},
- {n:2,nome:'Landhaus',sub:'Il cortile di Keplero',min:9,url:''},
- {n:3,nome:'Altstadt e Hofgasse',sub:'Dove nacque Linz',min:8,url:''},
- {n:4,nome:'Mozarthaus',sub:'Una sinfonia in quattro giorni',min:8,url:''},
- {n:5,nome:'Alter Dom',sub:'La chiesa di Bruckner',min:9,url:''},
+ {n:2,nome:'Altstadt e Hofgasse',sub:'Dove nacque Linz',min:8,url:''},
+ {n:3,nome:'Mozarthaus',sub:'Una sinfonia in quattro giorni',min:8,url:''},
+ {n:4,nome:'Alter Dom',sub:'La chiesa di Bruckner',min:9,url:''},
+ {n:5,nome:'Landhaus',sub:'Il cortile di Keplero',min:9,url:''},
  {n:6,nome:'Mariendom',sub:'Il Duomo Nuovo, la chiesa più grande d\'Austria',min:37,url:'mariendom/'}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('tappe').innerHTML=T.map(t=>{const inner=`<span class="n">${t.n}</span><span><b>${esc(t.nome)}</b><small>${esc(t.sub)} · circa ${t.min} min${t.url?'':' · in preparazione'}</small></span>`;
