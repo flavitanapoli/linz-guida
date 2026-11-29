@@ -49,6 +49,7 @@ h1 span{display:block;font-size:1.35rem;letter-spacing:.3em;text-transform:upper
 .ph em{font:700 .7rem "Atkinson Hyperlegible",sans-serif;font-style:normal;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px;text-shadow:none;white-space:nowrap}
 .line small{display:block;color:var(--soft);font-size:.8rem;margin:6px 4px 0}
 .line .pr .n{background:var(--gold)}
+.vp{align-items:center!important}.vp img{height:34px;width:auto;background:#fff;border-radius:8px;padding:4px 8px}
 .pr .ph{background:var(--panel);color:var(--ink);text-shadow:none;height:auto;border:1px solid var(--line);font-size:1.3rem}
 footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
 .off{margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
@@ -104,7 +105,7 @@ const $=id=>document.getElementById(id);
 $('tappe').innerHTML=T.map(t=>{const f=FOTO[t.n];
  const ph=`<div class="ph" ${f?`style="background-image:linear-gradient(transparent 40%,rgba(0,0,0,.6)),url(${f})"`:''}><span>${esc(t.nome)}</span>${t.url?'':'<em>in preparazione</em>'}</div><small>${esc(t.sub)} · circa ${t.min} min</small>`;
  return `<li id="t${t.n}"><span class="n">${t.n}</span>${t.url?`<a href="${t.url}">${ph}</a>`:`<div class="x">${ph}</div>`}</li>`}).join('')
- +'<li class="pr"><span class="n">🍴</span><div class="ph"><span>Pranzo da Vapiano</span></div><small>Schmidtorstraße 1, all\'angolo con l\'Hauptplatz</small></li>';
+ +'<li class="pr"><span class="n">🍴</span><div class="ph vp"><span>Pranzo</span><img src="mariendom/foto/vapiano-logo.jpg" alt="Vapiano"></div><small>Schmidtorstraße 1, all\'angolo con l\'Hauptplatz</small></li>';
 if(T[0].url)$('go').href=T[0].url;else $('go').href='#t1';
 $('cufB').onclick=()=>{$('cufT').hidden=!$('cufT').hidden};
 $('camL').onclick=()=>{const p=$('camT');p.hidden=!p.hidden;$('camL').textContent=p.hidden?'📖 Leggi':'✕ Chiudi il testo'};
