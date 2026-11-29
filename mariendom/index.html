@@ -5,24 +5,24 @@
 <title>Mariendom · Cammino Sonoro di Linz</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Alegreya+SC:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday e raccolto: la guida di un pellegrinaggio per adulti e anziani, tappa pilota
    IDEA il foglio di sala di una cattedrale: fuori i capitoli da ascoltare, dentro una pianta con le zone numerate come le cappelle
    PICTURE la facciata disegnata in alto; dentro, la pianta grande con i numeri da toccare
    COLOUR bianco, inchiostro scuro, rosso Linz per i numeri e i comandi, oro per vetrate e dettagli
-   TYPE Alegreya SC per i titoli + Atkinson Hyperlegible per leggere bene
+   TYPE Cormorant Garamond per i titoli (stile «Partitura», 29/11/2026) + Atkinson Hyperlegible per leggere bene
    LAYOUT telefono: barra ritrovo, facciata, capitoli fuori, pianta, zone in fila, pranzo, fonti; a 720px+ la pianta resta fissa accanto alle zone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1b1513,#f3ece8);--soft:light-dark(#5e534f,#c4b8b2);--red:light-dark(#b0152b,#ff6b7a);--redbg:light-dark(#b0152b,#5a0d17);--gold:light-dark(#8a6200,#e6b84a);--panel:light-dark(#f7f2f0,#221a17);--line:light-dark(#e4d9d5,#3b2f2b);--fs:19px}
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1b19;--soft:#5e554d;--red:#8a6a2b;--redbg:#1d1b19;--gold:#b08a3e;--panel:#faf6ee;--line:#eee3cf;--fs:19px}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+
 *{box-sizing:border-box;min-width:0}
 html{font-size:var(--fs)}
 body{background:var(--bg);color:var(--ink);font:1rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;margin:0}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--redbg);z-index:20}
 .g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1000px;margin:0 auto}
-h1,h2{font-family:"Alegreya SC",Georgia,serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.02;margin:0}
 h1{font-size:clamp(2.1rem,8vw,3.2rem)}
 h2{font-size:clamp(1.6rem,6vw,2.2rem);margin-top:1.6em}
 h3{font-size:1.15rem;margin:0}
@@ -225,7 +225,7 @@ body{padding-bottom:100px}
 <div class="pov" id="pov" hidden role="dialog" aria-modal="true" aria-label="Pianta e indice"><div class="ph"><h2>Dove volete andare?</h2><button class="x" id="px" aria-label="Chiudi">✕</button></div><div id="pslot"></div><ol id="pidx"></ol></div>
 <nav class="nav" id="nav" aria-label="Schermate"><span class="nc" id="nc"></span><button id="nb">← Indietro</button><button id="np" aria-label="Pianta e indice">🗺<small>Pianta</small></button><button id="nf">Avanti →</button></nav>
 
-<script src="dati.js?v=38"></script>
+<script src="dati.js?v=39"></script>
 <script src="disegni.js?v=35"></script>
 <script>
 {
