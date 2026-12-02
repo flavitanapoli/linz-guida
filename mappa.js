@@ -17,7 +17,7 @@ const css=`.mp{position:relative;width:100%;border-radius:14px;overflow:hidden;b
 .leaflet-popup-content b{display:block;font-size:12px;color:#7a5f26;letter-spacing:.06em;text-transform:uppercase}
 .leaflet-popup-content .nm{display:block;font:700 19px/1.2 "Cormorant Garamond",Georgia,serif;margin:2px 0 8px}
 .leaflet-popup-content a.ap{display:block;text-align:center;background:#b08a3e;color:#fff;border-radius:10px;padding:9px 12px;font-weight:700;text-decoration:none}
-.mp0{position:absolute;left:8px;top:8px;z-index:500;background:#fff;border:0;border-radius:10px;padding:8px 10px;font:700 13px "Atkinson Hyperlegible",system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.3);color:#2b2420}
+.mp0{position:absolute;left:8px;bottom:26px;z-index:500;background:#fff;border:0;border-radius:10px;padding:8px 10px;font:700 13px "Atkinson Hyperlegible",system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.3);color:#2b2420}
 .pin{position:absolute;transform:translate(-50%,-100%);text-decoration:none}
 .pin.fu{transform:none;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border-radius:10px;padding:6px 9px 6px 6px;font:700 13px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;color:#2b2420;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .pin.fu .spillo{transform:scale(.8)}
@@ -50,7 +50,7 @@ const vera=(el,base)=>{const M=window.MAPPA,L=window.L;
  const tutti=[...M.pins];if(M.fuori)tutti.unshift(M.fuori);
  const mk={};tutti.forEach(p=>{mk[p.n]=L.marker([p.lat,p.lon],{icon:ico(p.n),title:'Tappa '+p.n+', '+p.nome}).addTo(map).bindPopup(pop(p.n,p.nome,p.url))});
  if(M.pranzo)L.marker([M.pranzo.lat,M.pranzo.lon],{icon:ico('🍴',' pr')}).addTo(map).bindPopup(`<span class="nm">${e(M.pranzo.nome)}</span>Schmidtorstraße 1`);
- map.fitBounds(L.latLngBounds(M.pins.map(p=>[p.lat,p.lon])),{padding:[30,40]});
+ const fit=()=>{map.invalidateSize();map.fitBounds(L.latLngBounds(M.pins.map(p=>[p.lat,p.lon])),{padding:[34,34]})};fit();setTimeout(fit,300);
  if(M.fuori){const b=document.createElement('button');b.className='mp0';b.textContent='↖ 0 · Pöstlingberg';box.appendChild(b);
   L.DomEvent.disableClickPropagation(b);b.onclick=()=>{map.flyTo([M.fuori.lat,M.fuori.lon],15);setTimeout(()=>mk[0].openPopup(),900)}}
  stato={tipo:'vera',map,me:null}};
