@@ -64,7 +64,7 @@ footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
 <header class="top"><div class="k">La guida del gruppo · martedì a Linz</div>
 <h1>Linz<span>Cammino Sonoro</span></h1>
 <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<p class="sub">Il Pöstlingberg e sei tappe a piedi nel centro, circa 1,5 km.</p></header>
+<p class="sub">Il Pöstlingberg e sei tappe a piedi nel centro, circa 1,3 km.</p></header>
 <a class="go" id="go" href="#tappe"><span>▶</span> Inizia</a>
 <div class="chips"><button class="chip" id="cufB">🎧 Con gli auricolari</button><button class="chip" id="offB" hidden>⬇ Salva sul telefono</button></div>
 <p class="hint" id="cufT" hidden>Per ascoltare i racconti servono cuffie o auricolari collegati al telefono: così sentite bene anche in piazza, senza disturbare.</p>
@@ -79,7 +79,7 @@ footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
 <section class="card vpc"><h3>🍴 Il ristorante del pranzo</h3><p class="vpl"><img src="mariendom/foto/vapiano-logo.jpg" alt="Vapiano"><span>Schmidtorstraße 1, all'angolo con l'Hauptplatz</span></p></section>
 <footer>Per qualsiasi problema scrivete nel gruppo WhatsApp della gita.</footer>
 </div>
-<script src="mappa-dati.js?v=4"></script>
+<script src="mappa-dati.js?v=3"></script>
 <script src="mappa.js?v=3"></script>
 <script>
 /* le tappe: url vuoto = pagina non ancora pronta */
@@ -118,7 +118,7 @@ const tappa=async dir=>{const s=new Set([abs(dir,'./'),abs(dir,'index.html')]);
   Object.values(D.audio||{}).forEach(a=>s.add(abs(dir,a)));Object.values(D.musica||{}).forEach(m=>s.add(abs(dir,m.src)));
   Object.values(D.foto||{}).forEach(f=>s.add(abs(dir,f.src)));if(D.mappa)s.add(abs(dir,D.mappa.img))}
  return s};
-const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html'),abs('./','mappa.js?v=3'),abs('./','mappa-dati.js?v=4')]);
+const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html'),abs('./','mappa.js?v=3'),abs('./','mappa-dati.js?v=3')]);
  for(const t of T.filter(t=>t.url)){(await tappa(t.url)).forEach(x=>s.add(x))}
  document.querySelectorAll('audio[src],img[src]').forEach(x=>s.add(x.src));return [...s]};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
