@@ -5,7 +5,7 @@ window.DOM = {
   titolo: 'Mariendom',
   sottotitolo: 'Il Duomo dell\'Immacolata Concezione',
   durata: 'circa 35 minuti: 10 fuori, 25 dentro',
-  arrivo: 'Dall\'Alter Dom circa 650 metri in piano, 8–9 minuti a piedi. La torre si vede da lontano: è il punto di riferimento.',
+  arrivo: 'Dall\'Alter Dom circa 800 metri, una decina di minuti a piedi. La torre si vede da lontano: è il punto di riferimento.',
 
   fuori: [
     { id:'f1', titolo:'Guardate', min:3, foto:'esterno',
@@ -194,7 +194,7 @@ window.DOM.foto.presepe={src:'foto/presepe.jpg',pos:'50% 60%',cap:'Il presepe di
 window.DOM.cammino={titolo:'Perché «Cammino Sonoro»',testo:'Linz è una città che si racconta con la musica. Bruckner fu per tredici anni organista del Duomo Vecchio. Mozart qui scrisse in quattro o cinque giorni la Sinfonia «Linz». Keplero qui pubblicò «L\'armonia del mondo». E dal 1979 la Klangwolke, la «nuvola sonora», porta la musica sul Danubio. Per questo la visitiamo così: camminando e ascoltando. Sei tappe, e a ogni tappa una voce che racconta.'};
 
 /* mappa del percorso: disegnata da dati OpenStreetMap */
-window.DOM.mappa={img:'foto/mappa-anello2.svg',proj:{lon0:14.2832,lon1:14.2911,lat0:48.2999,lat1:48.3084},nota:'Circa 1,3 km a piedi, un giro ad anello senza tornare indietro.',tappe:[
+window.DOM.mappa={img:'foto/mappa-anello2.svg',proj:{lon0:14.2832,lon1:14.2911,lat0:48.2999,lat1:48.3084},nota:'Circa 1,5 km a piedi, un giro ad anello senza tornare indietro.',tappe:[
  {n:'1',nome:'Hauptplatz',lat:48.305847,lon:14.286442},{n:'4',nome:'Landhaus',lat:48.304156,lon:14.286027},{n:'2',nome:'Altstadt e Hofgasse',lat:48.305902,lon:14.285511},
  {n:'3',nome:'Mozarthaus',lat:48.304595,lon:14.285023},{n:'5',nome:'Alter Dom',lat:48.305090,lon:14.288082},{n:'6',nome:'Mariendom',lat:48.300556,lon:14.285556},
  {n:'🍴',nome:'Ristorante del pranzo: Vapiano, Schmidtorstraße 1',lat:48.304844,lon:14.287398}]};
