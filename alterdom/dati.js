@@ -1,7 +1,7 @@
-/* Tappa 5, Alter Dom: creato da strumenti/gen-tappe.py a partire da tappe1-5.txt.
+/* Tappa 4, Alter Dom: creato da strumenti/gen-tappe.py a partire da tappe1-5.txt.
    Non modificare a mano: cambia il testo e rigenera. */
 window.DOM={
- "n": 5,
+ "n": 4,
  "slug": "alterdom",
  "titolo": "Alter Dom",
  "sottotitolo": "La chiesa di Bruckner",
@@ -82,10 +82,10 @@ window.DOM={
  },
  "audio": {},
  "dopo": {
-  "n": 6,
-  "nome": "Mariendom",
-  "url": "../mariendom/",
-  "lat": 48.300556,
-  "lon": 14.285556
+  "n": 5,
+  "nome": "Landhaus",
+  "url": "../landhaus/",
+  "lat": 48.304156,
+  "lon": 14.286027
  }
 };

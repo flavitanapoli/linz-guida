@@ -79,8 +79,8 @@ footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
 <section class="card vpc"><h3>🍴 Il ristorante del pranzo</h3><p class="vpl"><img src="mariendom/foto/vapiano-logo.jpg" alt="Vapiano"><span>Schmidtorstraße 1, all'angolo con l'Hauptplatz</span></p></section>
 <footer>Per qualsiasi problema scrivete nel gruppo WhatsApp della gita.</footer>
 </div>
-<script src="mappa-dati.js?v=3"></script>
-<script src="mappa.js?v=3"></script>
+<script src="mappa-dati.js?v=2"></script>
+<script src="mappa.js?v=2"></script>
 <script>
 /* le tappe: url vuoto = pagina non ancora pronta */
 const T=[
@@ -88,10 +88,10 @@ const T=[
  {n:1,nome:'Hauptplatz',sub:'La piazza, la colonna e l\'elefante',min:8,url:'hauptplatz/'},
  {n:2,nome:'Altstadt e Hofgasse',sub:'Dove nacque Linz',min:3,url:'hofgasse/'},
  {n:3,nome:'Mozarthaus',sub:'Una sinfonia in quattro giorni',min:3,url:'mozarthaus/'},
- {n:4,nome:'Landhaus',sub:'Il cortile di Keplero',min:4,url:'landhaus/'},
- {n:5,nome:'Alter Dom',sub:'La chiesa di Bruckner',min:4,url:'alterdom/'},
+ {n:4,nome:'Alter Dom',sub:'La chiesa di Bruckner',min:4,url:'alterdom/'},
+ {n:5,nome:'Landhaus',sub:'Il cortile di Keplero',min:4,url:'landhaus/'},
  {n:6,nome:'Mariendom',sub:'Il Duomo Nuovo, la chiesa più grande d\'Austria',min:37,url:'mariendom/'}];
-const FOTO={0:'poestlingberg/foto/basilica.jpg',1:'hauptplatz/foto/piazza.jpg',2:'hofgasse/foto/hofgasse.jpg',3:'mozarthaus/foto/mozarthaus.jpg',4:'landhaus/foto/cortile.jpg',5:'alterdom/foto/esterno.jpg',6:'mariendom/foto/esterno.jpg'};
+const FOTO={0:'poestlingberg/foto/basilica.jpg',1:'hauptplatz/foto/piazza.jpg',2:'hofgasse/foto/hofgasse.jpg',3:'mozarthaus/foto/mozarthaus.jpg',4:'alterdom/foto/esterno.jpg',5:'landhaus/foto/cortile.jpg',6:'mariendom/foto/esterno.jpg'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 $('tappe').innerHTML=T.map(t=>{const f=FOTO[t.n];
@@ -118,7 +118,7 @@ const tappa=async dir=>{const s=new Set([abs(dir,'./'),abs(dir,'index.html')]);
   Object.values(D.audio||{}).forEach(a=>s.add(abs(dir,a)));Object.values(D.musica||{}).forEach(m=>s.add(abs(dir,m.src)));
   Object.values(D.foto||{}).forEach(f=>s.add(abs(dir,f.src)));if(D.mappa)s.add(abs(dir,D.mappa.img))}
  return s};
-const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html'),abs('./','mappa.js?v=3'),abs('./','mappa-dati.js?v=3')]);
+const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html'),abs('./','mappa.js?v=2'),abs('./','mappa-dati.js?v=2')]);
  for(const t of T.filter(t=>t.url)){(await tappa(t.url)).forEach(x=>s.add(x))}
  document.querySelectorAll('audio[src],img[src]').forEach(x=>s.add(x.src));return [...s]};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);

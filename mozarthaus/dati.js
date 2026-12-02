@@ -65,9 +65,9 @@ window.DOM={
  "audio": {},
  "dopo": {
   "n": 4,
-  "nome": "Landhaus",
-  "url": "../landhaus/",
-  "lat": 48.304156,
-  "lon": 14.286027
+  "nome": "Alter Dom",
+  "url": "../alterdom/",
+  "lat": 48.30509,
+  "lon": 14.288082
  }
 };
