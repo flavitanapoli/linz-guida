@@ -42,7 +42,7 @@ window.DOM={
     "La chiesa ha avuto due nemici: il fuoco e la guerra. Nel 1919 un fulmine bruciò il tetto. Nel 1963 un incendio, partito da una fiamma ossidrica durante dei lavori, distrusse il tetto e tutte e due le torri: quelle che vedete sono state ricostruite. E durante la Seconda guerra mondiale le torri, visibili da tutta la città, furono dipinte con colori mimetici, e in una di esse c'era un posto d'ascolto della contraerea.",
     "Oggi è una delle chiese preferite dai linzesi per sposarsi: chi si sposa quassù ha tutta la città ai suoi piedi."
    ],
-   "foto": null
+   "foto": "poestlingberg-03-dentro.mp3"
   },
   {
    "id": "c4",
@@ -54,7 +54,7 @@ window.DOM={
     "Nelle giornate limpide, lontano a sud, si vedono le Alpi.",
     "E una curiosità: questa terrazza non è stata costruita per i turisti. Siete sopra una delle torri della vecchia fortezza. Ve la raccontiamo nel prossimo capitolo."
    ],
-   "foto": null
+   "foto": "poestlingberg-04-terrazza.mp3"
   },
   {
    "id": "c5",
@@ -79,7 +79,7 @@ window.DOM={
     "Per una discesa così servivano freni speciali. Sui vecchi tram c'era una «pinza» che si chiudeva direttamente sulla rotaia, perché sulle ruote, da sola, la frenata non sarebbe bastata.",
     "Nel 2009 la linea è stata rinnovata, con vetture nuove, e prolungata fino all'Hauptplatz. Ed è proprio lì che ci porterà, con una sosta a metà strada."
    ],
-   "foto": null
+   "foto": "poestlingberg-06-bergbahn.mp3"
   },
   {
    "id": "c7",
@@ -91,7 +91,7 @@ window.DOM={
     "Dentro trovate rotaie, pantografi, la vecchia «pinza» dei freni di cui vi abbiamo parlato, e un simulatore che vi mette al posto del conducente, in piena discesa. Nella vecchia biglietteria c'è un piccolo cinema.",
     "Dopo la visita riprendiamo il tram. Da qui in poi il tram di montagna diventa un tram di città: attraversa Urfahr e il Danubio e ci porta all'Hauptplatz."
    ],
-   "foto": null
+   "foto": "poestlingberg-07-museo.mp3"
   }
  ],
  "cerca": [
@@ -151,7 +151,48 @@ window.DOM={
    "https://www.oberoesterreich.at/oesterreich-angebot/detail/9129/in-die-geschichte-der-poestlingbergbahn-eintauchen.html"
   ]
  ],
- "foto": {},
+ "foto": {
+  "copertina": {
+   "src": "foto/basilica.jpg",
+   "cap": "La basilica del Pöstlingberg, con le sue due torri.",
+   "autore": "Isiwal",
+   "licenza": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "link": "https://commons.wikimedia.org/wiki/File:Linz_Wallfahrtskirche_auf_dem_P%C3%B6stlingberg-5139.jpg"
+  },
+  "poestlingberg-03-dentro.mp3": {
+   "src": "foto/altare.jpg",
+   "cap": "L'altare maggiore della basilica.",
+   "autore": "Grubernst",
+   "licenza": "pubblico dominio (CC0)",
+   "licUrl": "",
+   "link": "https://commons.wikimedia.org/wiki/File:2013.06.03_-_Linz_-_Basilika_P%C3%B6stlingberg_Sieben_Schmerzen_Mari%C3%A4_-_04.jpg"
+  },
+  "poestlingberg-04-terrazza.mp3": {
+   "src": "foto/terrazza.jpg",
+   "cap": "La terrazza panoramica sotto la basilica.",
+   "autore": "Dralon",
+   "licenza": "CC BY-SA 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "link": "https://commons.wikimedia.org/wiki/File:Poestlingberg_Aussichtsplattform_und_Wallfahrtskirche_2005-06-28.jpg"
+  },
+  "poestlingberg-06-bergbahn.mp3": {
+   "src": "foto/tram.jpg",
+   "cap": "Il tram di montagna di oggi, con il Pöstlingberg sullo sfondo.",
+   "autore": "Boehmt99",
+   "licenza": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "link": "https://commons.wikimedia.org/wiki/File:P%C3%B6stlingberg_mit_Bahn.jpg"
+  },
+  "poestlingberg-07-museo.mp3": {
+   "src": "foto/tram-storico.jpg",
+   "cap": "Una vettura storica della Pöstlingbergbahn nel 2007, prima del rinnovo della linea.",
+   "autore": "Bernhard Graf",
+   "licenza": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "link": "https://commons.wikimedia.org/wiki/File:2007-11-22_Hst._Schableder_Tw_XII.jpg"
+  }
+ },
  "audio": {},
  "dopo": {
   "n": 1,
