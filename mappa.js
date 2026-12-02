@@ -42,7 +42,7 @@ const carica=()=>new Promise((ok,no)=>{if(window.L)return ok();
  const s=document.createElement('script');s.src=LJS;s.onload=ok;s.onerror=no;document.head.appendChild(s);setTimeout(no,6000)});
 const vera=(el,base)=>{const M=window.MAPPA,L=window.L;
  el.innerHTML='<div class="mpv"></div>';const box=el.firstChild;box.style.position='relative';
- const map=L.map(box,{zoomControl:true,attributionControl:true,tap:true});
+ const map=L.map(box,{zoomControl:false,attributionControl:true});L.control.zoom({position:'topright'}).addTo(map);
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
  L.polyline(M.via,{color:'#9e1b32',weight:4,dashArray:'2 8',lineCap:'round'}).addTo(map);
  const ico=(t,cl)=>L.divIcon({className:'',html:spillo(t,cl),iconSize:[30,46],iconAnchor:[19,46],popupAnchor:[0,-44]});
