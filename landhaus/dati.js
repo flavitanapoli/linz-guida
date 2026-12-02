@@ -1,7 +1,7 @@
-/* Tappa 5, Landhaus: creato da strumenti/gen-tappe.py a partire da tappe1-5.txt.
+/* Tappa 4, Landhaus: creato da strumenti/gen-tappe.py a partire da tappe1-5.txt.
    Non modificare a mano: cambia il testo e rigenera. */
 window.DOM={
- "n": 5,
+ "n": 4,
  "slug": "landhaus",
  "titolo": "Landhaus",
  "sottotitolo": "Il cortile di Keplero",
@@ -92,10 +92,10 @@ window.DOM={
  },
  "audio": {},
  "dopo": {
-  "n": 6,
-  "nome": "Mariendom",
-  "url": "../mariendom/",
-  "lat": 48.300556,
-  "lon": 14.285556
+  "n": 5,
+  "nome": "Alter Dom",
+  "url": "../alterdom/",
+  "lat": 48.30509,
+  "lon": 14.288082
  }
 };
