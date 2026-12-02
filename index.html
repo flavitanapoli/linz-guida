@@ -73,14 +73,14 @@ footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
 <div class="btns"><button class="b1" id="camP">▶ Ascolta · 30 s</button><button class="b2" id="camL">📖 Leggi</button></div>
 <p id="camT" hidden>Linz è una città che si racconta con la musica. Bruckner fu per tredici anni organista del Duomo Vecchio. Mozart qui scrisse in quattro o cinque giorni la Sinfonia «Linz». Keplero qui pubblicò «L'armonia del mondo». E dal 1979 la Klangwolke, la «nuvola sonora», porta la musica sul Danubio. Per questo la visitiamo così: camminando e ascoltando.</p>
 <audio id="camA" preload="none" src="mariendom/audio/cammino-sonoro.mp3"></audio></section>
-<section class="card map"><h3>La mappa</h3><p>Toccate uno spillo per aprire la tappa.</p><div id="mapW"></div>
+<section class="card map"><h3>La mappa</h3><p>Toccate uno spillo e poi «Apri la tappa». Con due dita ingrandite la mappa.</p><div id="mapW"></div>
 <button class="dv" id="mapG">📍 Dove sono io?</button><p class="msg" id="mapM" hidden></p></section>
 <ol class="line" id="tappe"></ol>
 <section class="card vpc"><h3>🍴 Il ristorante del pranzo</h3><p class="vpl"><img src="mariendom/foto/vapiano-logo.jpg" alt="Vapiano"><span>Schmidtorstraße 1, all'angolo con l'Hauptplatz</span></p></section>
 <footer>Per qualsiasi problema scrivete nel gruppo WhatsApp della gita.</footer>
 </div>
-<script src="mappa-dati.js?v=1"></script>
-<script src="mappa.js?v=1"></script>
+<script src="mappa-dati.js?v=2"></script>
+<script src="mappa.js?v=2"></script>
 <script>
 /* le tappe: url vuoto = pagina non ancora pronta */
 const T=[
@@ -118,7 +118,7 @@ const tappa=async dir=>{const s=new Set([abs(dir,'./'),abs(dir,'index.html')]);
   Object.values(D.audio||{}).forEach(a=>s.add(abs(dir,a)));Object.values(D.musica||{}).forEach(m=>s.add(abs(dir,m.src)));
   Object.values(D.foto||{}).forEach(f=>s.add(abs(dir,f.src)));if(D.mappa)s.add(abs(dir,D.mappa.img))}
  return s};
-const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html'),abs('./','mappa.js?v=1'),abs('./','mappa-dati.js?v=1')]);
+const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html'),abs('./','mappa.js?v=2'),abs('./','mappa-dati.js?v=2')]);
  for(const t of T.filter(t=>t.url)){(await tappa(t.url)).forEach(x=>s.add(x))}
  document.querySelectorAll('audio[src],img[src]').forEach(x=>s.add(x.src));return [...s]};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
