@@ -62,8 +62,8 @@ const fig=k=>{const p=D.foto&&D.foto[k];return p?`<figure class="fig"><img src="
 const C=D.capitoli,N=C.length,haAudio=Object.keys(D.audio||{}).length>0;
 
 /* schermate: 0 = arrivo, 1..N = capitoli, N+1 = fine */
-let h=`<div class="bar"><div class="w"><div class="t"><small>Tappa ${D.n} di 6</small><span id="dove">${esc(D.titolo)}</span></div><div class="sz"><button id="am" aria-label="Testo più piccolo">A−</button><button id="ap" aria-label="Testo più grande">A+</button></div></div></div><main class="w">`;
-h+=`<section class="scr" data-s="0"><div class="k"><a href="../">← Tutte le tappe</a> · Tappa ${D.n} di 6</div><h1>${esc(D.titolo)}</h1><p class="sub">${esc(D.sottotitolo)}</p>
+let h=`<div class="bar"><div class="w"><div class="t"><small>${D.n?`Tappa ${D.n} di 6`:'Tappa 0'}</small><span id="dove">${esc(D.titolo)}</span></div><div class="sz"><button id="am" aria-label="Testo più piccolo">A−</button><button id="ap" aria-label="Testo più grande">A+</button></div></div></div><main class="w">`;
+h+=`<section class="scr" data-s="0"><div class="k"><a href="../">← Tutte le tappe</a> · ${D.n?`Tappa ${D.n} di 6`:'Tappa 0'}</div><h1>${esc(D.titolo)}</h1><p class="sub">${esc(D.sottotitolo)}</p>
  ${fig('copertina')}<span class="pill">${esc(D.durata)}</span><span class="pill">${N} capitoli</span>
  <div class="box"><b>Dove ci ritroviamo</b>${esc(D.ritrovo)}.</div>${D.nota?`<p class="src">${esc(D.nota)}</p>`:''}
  <p><b>🎧 Per ascoltare i racconti servono cuffie o auricolari collegati al telefono.</b></p>${haAudio?'':'<p class="soon">La voce di Francesca arriverà presto. Per ora potete leggere.</p>'}</section>`;
@@ -78,7 +78,7 @@ h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Prima di ripar
  <div class="look">${D.cerca.map((c,k)=>`<label><input type="checkbox" data-k="${k}" ${chk[k]?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>
  <div class="next"><div class="k">Prossima tappa · ${d.n} di 6</div><h2>${esc(d.nome)}</h2>
  <a class="a1" href="${esc(d.url)}">Apri la tappa ${d.n} →</a>
- <a class="a2" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lon}&travelmode=walking">📍 Portami lì a piedi</a></div>
+ ${d.piedi===false?'':`<a class="a2" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lon}&travelmode=walking">📍 Portami lì a piedi</a>`}</div>
  <details><summary>Fonti e crediti</summary><ul class="src">${D.fonti.map(f=>`<li><a href="${esc(f[1])}">${esc(f[0])}</a></li>`).join('')}</ul>
  ${Object.keys(D.foto||{}).length?`<p class="src"><b>Foto</b> (Wikimedia Commons):</p><ul class="src">${Object.values(D.foto).filter((p,i,a)=>a.findIndex(q=>q.link===p.link)===i).map(p=>`<li><a href="${esc(p.link)}">${esc(p.cap.split('.')[0])}</a>: ${esc(p.autore)}, ${p.licUrl?`<a href="${esc(p.licUrl)}">${esc(p.licenza)}</a>`:esc(p.licenza)}</li>`).join('')}</ul>`:''}
  ${haAudio?'<p class="src">La voce è di Francesca.</p>':''}</details></section></main>
