@@ -78,7 +78,7 @@ h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Prima di ripar
  <div class="look">${D.cerca.map((c,k)=>`<label><input type="checkbox" data-k="${k}" ${chk[k]?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>
  <div class="next"><div class="k">Prossima tappa · ${d.n} di 6</div><h2>${esc(d.nome)}</h2>
  <a class="a1" href="${esc(d.url)}">Apri la tappa ${d.n} →</a>
- ${d.piedi===false?'':`<a class="a2" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lon}&travelmode=walking">📍 Portami lì a piedi</a>`}</div>
+</div>
  <details><summary>Fonti e crediti</summary><ul class="src">${D.fonti.map(f=>`<li><a href="${esc(f[1])}">${esc(f[0])}</a></li>`).join('')}</ul>
  ${Object.keys(D.foto||{}).length?`<p class="src"><b>Foto</b> (Wikimedia Commons):</p><ul class="src">${Object.values(D.foto).filter((p,i,a)=>a.findIndex(q=>q.link===p.link)===i).map(p=>`<li><a href="${esc(p.link)}">${esc(p.cap.split('.')[0])}</a>: ${esc(p.autore)}, ${p.licUrl?`<a href="${esc(p.licUrl)}">${esc(p.licenza)}</a>`:esc(p.licenza)}</li>`).join('')}</ul>`:''}
  ${haAudio?'<p class="src">La voce è di Francesca.</p>':''}</details></section></main>

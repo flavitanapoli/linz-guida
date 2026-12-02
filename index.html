@@ -37,8 +37,8 @@ h1 span{display:block;font-size:1.35rem;letter-spacing:.3em;text-transform:upper
 .btns{display:flex;gap:8px;margin-top:10px}
 .btns button,.btns a{flex:1;text-align:center;border-radius:12px;padding:11px 6px;font-weight:700;font-size:.85rem;text-decoration:none;min-height:48px}
 .b1{background:var(--gold);color:#fff;border:0}.b2{background:#fff;border:1.5px solid var(--gold);color:var(--goldtx)}
-.map{padding:0;overflow:hidden}.map .im{height:200px;background:url(mariendom/foto/mappa-anello2.svg) center 36%/118% auto;border-bottom:1px solid var(--line)}
-.map .tx{padding:12px 16px 14px}
+.map #mapW{margin-top:10px}.dv{margin-top:10px;width:100%;min-height:48px;border-radius:12px;background:#fff;border:1.5px solid var(--gold);color:var(--goldtx);font-weight:700}
+.map .msg{font-size:.85rem;color:var(--soft)}
 .line{position:relative;margin:24px 0 0;padding-left:36px;list-style:none}
 .line:before{content:"";position:absolute;left:14px;top:12px;bottom:12px;width:3px;background:repeating-linear-gradient(var(--gold) 0 10px,transparent 10px 18px)}
 .line li{position:relative;margin-bottom:18px}
@@ -57,14 +57,6 @@ footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
 .off button.sm{display:inline;width:auto;min-height:0;background:none;color:var(--soft);text-decoration:underline;font-weight:600;padding:6px 0}
 .off p{margin:6px 0 0;font-size:.85rem}.off .ok{font-weight:700;margin:0}
 .off .barra{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}.off .barra i{display:block;height:100%;width:0;background:var(--gold)}
-.ov{position:fixed;inset:0;background:#fff;z-index:9;overflow:auto;display:none}
-.ov.on{display:block}
-.ov .bar{position:sticky;top:0;display:flex;gap:8px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:#fffffff0;border-bottom:1px solid var(--line);z-index:2}
-.ov .bar button{flex:1;min-height:48px;border-radius:12px;font-weight:700}
-.ov .msg{margin:8px 16px 0;font-size:.85rem;color:var(--soft)}
-.ov .mw{position:relative;margin:10px auto 30px;max-width:560px}
-.ov img{display:block;width:100%;height:auto}
-.me{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#1a73e8;border:4px solid #fff;box-shadow:0 0 0 2px #1a73e8,0 0 0 12px rgba(26,115,232,.2)}
 .me[hidden]{display:none}
 </style>
 </head><body>
@@ -81,16 +73,14 @@ footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
 <div class="btns"><button class="b1" id="camP">▶ Ascolta · 30 s</button><button class="b2" id="camL">📖 Leggi</button></div>
 <p id="camT" hidden>Linz è una città che si racconta con la musica. Bruckner fu per tredici anni organista del Duomo Vecchio. Mozart qui scrisse in quattro o cinque giorni la Sinfonia «Linz». Keplero qui pubblicò «L'armonia del mondo». E dal 1979 la Klangwolke, la «nuvola sonora», porta la musica sul Danubio. Per questo la visitiamo così: camminando e ascoltando.</p>
 <audio id="camA" preload="none" src="mariendom/audio/cammino-sonoro.mp3"></audio></section>
-<section class="card map"><div class="im" role="img" aria-label="Il percorso sulla mappa"></div><div class="tx"><h3>La mappa del percorso</h3>
-<p>Il giro a piedi, ad anello nel centro, senza tornare indietro. Il Pöstlingberg è fuori mappa, sulla collina oltre il Danubio.</p>
-<div class="btns"><button class="b1" id="mapO">🗺 Apri la mappa</button><button class="b2" id="mapG">📍 Dove sono?</button></div></div></section>
+<section class="card map"><h3>La mappa</h3><p>Toccate uno spillo per aprire la tappa.</p><div id="mapW"></div>
+<button class="dv" id="mapG">📍 Dove sono io?</button><p class="msg" id="mapM" hidden></p></section>
 <ol class="line" id="tappe"></ol>
 <section class="card vpc"><h3>🍴 Il ristorante del pranzo</h3><p class="vpl"><img src="mariendom/foto/vapiano-logo.jpg" alt="Vapiano"><span>Schmidtorstraße 1, all'angolo con l'Hauptplatz</span></p></section>
 <footer>Per qualsiasi problema scrivete nel gruppo WhatsApp della gita.</footer>
 </div>
-<div class="ov" id="ov" role="dialog" aria-label="Mappa del percorso"><div class="bar"><button class="b2" id="ovG">📍 Dove sono?</button><button class="b1" id="ovX">✕ Chiudi</button></div>
-<p class="msg" id="ovM">Allargate con due dita per ingrandire.</p>
-<div class="mw"><img src="mariendom/foto/mappa-anello2.svg" alt="Mappa del percorso a piedi con le sei tappe"><span class="me" id="me" hidden></span></div></div>
+<script src="mappa-dati.js?v=1"></script>
+<script src="mappa.js?v=1"></script>
 <script>
 /* le tappe: url vuoto = pagina non ancora pronta */
 const T=[
@@ -112,18 +102,9 @@ $('cufB').onclick=()=>{$('cufT').hidden=!$('cufT').hidden};
 $('camL').onclick=()=>{const p=$('camT');p.hidden=!p.hidden;$('camL').textContent=p.hidden?'📖 Leggi':'✕ Chiudi il testo'};
 $('camP').onclick=()=>{const a=$('camA');if(a.paused){a.play();$('camP').textContent='❚❚ Pausa'}else{a.pause();$('camP').textContent='▶ Ascolta · 30 s'}};
 $('camA').onended=()=>{$('camP').textContent='▶ Ascolta · 30 s'};
-/* mappa a tutto schermo e punto blu (stessa proiezione del Mariendom) */
-const PJ={lon0:14.2832,lon1:14.2911,lat0:48.2999,lat1:48.3084};
-const ovOpen=()=>{$('ov').classList.add('on');document.body.style.overflow='hidden'};
-$('ovX').onclick=()=>{$('ov').classList.remove('on');document.body.style.overflow=''};
-const gps=()=>{ovOpen();const m=$('ovM');if(!navigator.geolocation){m.textContent='Questo telefono non dà la posizione.';return}
- m.textContent='Cerco la vostra posizione…';
- navigator.geolocation.getCurrentPosition(p=>{const x=(p.coords.longitude-PJ.lon0)/(PJ.lon1-PJ.lon0),y=(PJ.lat1-p.coords.latitude)/(PJ.lat1-PJ.lat0),me=$('me');
-  if(x<0||x>1||y<0||y>1){me.hidden=true;m.textContent='Siete fuori dalla mappa: il puntino comparirà quando sarete nel centro di Linz.';return}
-  me.style.left=x*100+'%';me.style.top=y*100+'%';me.hidden=false;m.textContent='Il punto blu siete voi.';me.scrollIntoView({block:'center'})},
-  ()=>{m.textContent='Posizione non disponibile: controllate che la localizzazione del telefono sia accesa.'},{enableHighAccuracy:true,timeout:15000})};
-$('mapO').onclick=ovOpen;$('mapG').onclick=gps;$('ovG').onclick=gps;
-
+/* mappa con gli spilli e punto blu (mappa.js) */
+disegnaMappa($('mapW'),'');
+$('mapG').onclick=()=>dovesono($('mapW'),t=>{const m=$('mapM');m.hidden=false;m.textContent=t});
 /* SCARICA LA GUIDA: con il wifi si salva tutto sul telefono (cache "linz-guida", servita da sw.js) */
 {
 const box=document.getElementById('off'),ob=document.getElementById('offB'),CN='linz-guida';
@@ -137,7 +118,7 @@ const tappa=async dir=>{const s=new Set([abs(dir,'./'),abs(dir,'index.html')]);
   Object.values(D.audio||{}).forEach(a=>s.add(abs(dir,a)));Object.values(D.musica||{}).forEach(m=>s.add(abs(dir,m.src)));
   Object.values(D.foto||{}).forEach(f=>s.add(abs(dir,f.src)));if(D.mappa)s.add(abs(dir,D.mappa.img))}
  return s};
-const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html')]);
+const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html'),abs('./','mappa.js?v=1'),abs('./','mappa-dati.js?v=1')]);
  for(const t of T.filter(t=>t.url)){(await tappa(t.url)).forEach(x=>s.add(x))}
  document.querySelectorAll('audio[src],img[src]').forEach(x=>s.add(x.src));return [...s]};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
