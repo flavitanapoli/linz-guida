@@ -94,13 +94,13 @@ footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
 <script>
 /* le tappe: url vuoto = pagina non ancora pronta */
 const T=[
- {n:1,nome:'Hauptplatz',sub:'La piazza, la colonna e l\'elefante',min:10,url:''},
- {n:2,nome:'Altstadt e Hofgasse',sub:'Dove nacque Linz',min:8,url:''},
- {n:3,nome:'Mozarthaus',sub:'Una sinfonia in quattro giorni',min:8,url:''},
- {n:4,nome:'Alter Dom',sub:'La chiesa di Bruckner',min:9,url:''},
- {n:5,nome:'Landhaus',sub:'Il cortile di Keplero',min:9,url:''},
+ {n:1,nome:'Hauptplatz',sub:'La piazza, la colonna e l\'elefante',min:8,url:'hauptplatz/'},
+ {n:2,nome:'Altstadt e Hofgasse',sub:'Dove nacque Linz',min:3,url:'hofgasse/'},
+ {n:3,nome:'Mozarthaus',sub:'Una sinfonia in quattro giorni',min:3,url:'mozarthaus/'},
+ {n:4,nome:'Alter Dom',sub:'La chiesa di Bruckner',min:4,url:'alterdom/'},
+ {n:5,nome:'Landhaus',sub:'Il cortile di Keplero',min:4,url:'landhaus/'},
  {n:6,nome:'Mariendom',sub:'Il Duomo Nuovo, la chiesa più grande d\'Austria',min:37,url:'mariendom/'}];
-const FOTO={6:'mariendom/foto/esterno.jpg'};
+const FOTO={1:'hauptplatz/foto/piazza.jpg',2:'hofgasse/foto/hofgasse.jpg',3:'mozarthaus/foto/mozarthaus.jpg',4:'alterdom/foto/esterno.jpg',5:'landhaus/foto/cortile.jpg',6:'mariendom/foto/esterno.jpg'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 $('tappe').innerHTML=T.map(t=>{const f=FOTO[t.n];
