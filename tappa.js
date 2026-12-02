@@ -18,7 +18,7 @@ p{margin:.55em 0}
 .w{max-width:620px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:#fff;padding:10px 0}
 .bar .w{display:flex;align-items:center;gap:12px}.bar .t{flex:1;line-height:1.25}.bar small{display:block;font-size:.75rem;opacity:.8}
-.sz{display:flex;gap:6px}.sz button{background:#fff2;border:1px solid #fff6;color:#fff;border-radius:10px;min-width:48px;height:44px;font-weight:700}
+.sz{display:flex;gap:6px}.sz a.hm{background:#fff2;border:1px solid #fff6;color:#fff;border-radius:10px;height:44px;padding:0 10px;display:flex;align-items:center;font-weight:700;text-decoration:none;font-size:.85rem}.sz button{background:#fff2;border:1px solid #fff6;color:#fff;border-radius:10px;min-width:48px;height:44px;font-weight:700}
 .k{color:var(--gold);font-weight:700;font-size:.85rem}.k a{color:var(--goldtx)}
 .scr{padding:18px 0 10px}.scr[hidden]{display:none}
 .hd{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:14px}
@@ -62,7 +62,7 @@ const fig=k=>{const p=D.foto&&D.foto[k];return p?`<figure class="fig"><img src="
 const C=D.capitoli,N=C.length,haAudio=Object.keys(D.audio||{}).length>0;
 
 /* schermate: 0 = arrivo, 1..N = capitoli, N+1 = fine */
-let h=`<div class="bar"><div class="w"><div class="t"><small>${D.n?`Tappa ${D.n} di 6`:'Tappa 0'}</small><span id="dove">${esc(D.titolo)}</span></div><div class="sz"><button id="am" aria-label="Testo più piccolo">A−</button><button id="ap" aria-label="Testo più grande">A+</button></div></div></div><main class="w">`;
+let h=`<div class="bar"><div class="w"><div class="t"><small>${D.n?`Tappa ${D.n} di 6`:'Tappa 0'}</small><span id="dove">${esc(D.titolo)}</span></div><div class="sz"><a class="hm" href="../" aria-label="Tutte le tappe">☰ Tappe</a><button id="am" aria-label="Testo più piccolo">A−</button><button id="ap" aria-label="Testo più grande">A+</button></div></div></div><main class="w">`;
 h+=`<section class="scr" data-s="0"><div class="k"><a href="../">← Tutte le tappe</a> · ${D.n?`Tappa ${D.n} di 6`:'Tappa 0'}</div><h1>${esc(D.titolo)}</h1><p class="sub">${esc(D.sottotitolo)}</p>
  ${fig('copertina')}<span class="pill">${esc(D.durata)}</span><span class="pill">${N} capitoli</span>
  <div class="box"><b>Dove ci ritroviamo</b>${esc(D.ritrovo)}.</div>${D.nota?`<p class="src">${esc(D.nota)}</p>`:''}
